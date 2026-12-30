@@ -69,6 +69,9 @@ Pass a rendered view to `with_html(Message::new(), html)?`. For a framework-free
 <!-- /kit:counts -->
 
 <!-- kit:related -->
+## Related packages
+
+- [`laravel-go-html-to-text`](https://github.com/bowerbird-si/laravel-go-html-to-text): the Go version of this package.
 <!-- /kit:related -->
 
 ## Contributing
