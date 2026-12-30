@@ -1,7 +1,7 @@
 <?php
 
 // Runs every case in ../cases through soundasleep/html2text and writes ../fixtures/<group>.json with a
-// provenance header. Replace the dispatch with the package's calls.
+// provenance header.
 
 declare(strict_types=1);
 
@@ -23,7 +23,7 @@ foreach (glob($casesDir . '/*.json') ?: [] as $file) {
     $cases = json_decode((string) file_get_contents($file), true, flags: JSON_THROW_ON_ERROR);
     $out = [];
     foreach ($cases['cases'] as $case) {
-        $out[] = ['id' => $case['id'], 'out' => dispatch($case)];
+        $out[] = $case + ["out" => dispatch($case)];
     }
     $fixture = [
         'generated_by' => [
@@ -40,7 +40,13 @@ foreach (glob($casesDir . '/*.json') ?: [] as $file) {
 /** @param array<string, mixed> $case */
 function dispatch(array $case): mixed
 {
+    mb_detect_order(['ASCII', 'UTF-8']);
+    $html = $case['html'];
+    $class = Soundasleep\Html2Text::class;
     return match ($case['fn']) {
-        default => throw new InvalidArgumentException("unknown fn {$case['fn']}"),
+        'convert' => @$class::convert($html, $case['options']),
+        'hex' => @$class::convert(hex2bin($html), $case['options']),
+        'nbspCodes', 'zwnjCodes' => $class::{$case['fn']}(),
+        default => $class::{$case['fn']}($html),
     };
 }

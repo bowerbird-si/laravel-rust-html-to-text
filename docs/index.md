@@ -6,4 +6,6 @@ Rust port of [`soundasleep/html2text`](https://github.com/soundasleep/html2text)
 | --- | --- |
 | Install the package and use it for the first time | [Getting started](getting-started.md) |
 | Find the Rust equivalent of a PHP call | [Migrating from PHP](migrating-from-php.md) |
+| Handle untrusted messages | [Input limits](security.md) |
+
 Community package, not affiliated with Laravel.

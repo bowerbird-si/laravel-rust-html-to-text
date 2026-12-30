@@ -1,0 +1,242 @@
+{
+  "cases": [
+    {
+      "id": "empty",
+      "html": "",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "zero",
+      "html": "0",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "plain",
+      "html": " Hi  there\n now <br> and later ",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "entities",
+      "html": "<p>月 &amp; café &nbsp; x&#160;&#x200c;😀</p>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "headers",
+      "html": "<head><title>hidden</title></head><body><style>x</style><script>hidden</script><h1>A</h1><h6>B</h6><hr>Done</body>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "breaks",
+      "html": "<div>one<br>two<br> </div> three<div> <b>four</b><br></div>five",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "links",
+      "html": "<a href=\"https://example.org\">Open</a> <a href=\"https://example.org\">example.org</a> <a name=\"top\">Top</a> <a href=\"x\"></a>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "drop",
+      "html": "<a href=\"https://example.org\">Open</a> <a href=\"https://example.org\">example.org</a> <a name=\"top\">Top</a> <a href=\"x\"></a>",
+      "options": {
+        "drop_links": true
+      },
+      "fn": "convert"
+    },
+    {
+      "id": "images",
+      "html": "<img alt=\"a\"><img title=\"t\" alt=\"b\"><img><a href=\"/x\" title=\"open\"><img alt=\"x\"></a>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "lists",
+      "html": "<ol><li>one<ul><li>X</li><li>Y</li></ul></li><li>two</li></ol>End",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "table",
+      "html": "<table><tr><th>A</th><th>B</th></tr><tr><td>12</td><td>34</td></tr></table>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "quote",
+      "html": "Start<blockquote>A<br>B<blockquote>C</blockquote>End</blockquote>Done",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "pre",
+      "html": "source<pre> one  two  \r\n  three\t b \r  four </pre>end",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "office",
+      "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"><body><!--[if mso]>hidden<![endif]--><p class=\"MsoNormal\">Hi<o:p></o:p></p><p class=\"MsoNormal\">Bye</p></body></html>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "unclosed",
+      "html": "<p>Hello <b>there<p>Receipt<br>See <a href='/order'>order",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "nested",
+      "html": "<table><tr><td>Order<td><table><tr><td>Tea<td>2</table><tr><td>Total<td>2</table>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "missing",
+      "html": "<title>Order</title><h2>Paid</h2><p>Thank you",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "repair",
+      "html": "<table><tr><td>Tea</td></tr>After</table>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "wrong",
+      "html": "<meta charset=\"windows-1252\"><p>Café</p>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "ignore",
+      "html": "<article>A</article>",
+      "options": {
+        "ignore_errors": true
+      },
+      "fn": "convert"
+    },
+    {
+      "id": "legacy",
+      "html": "<article>B</article>",
+      "options": true,
+      "fn": "convert"
+    },
+    {
+      "id": "charset",
+      "html": "café",
+      "options": {
+        "char_set": "UTF-8"
+      },
+      "fn": "convert"
+    },
+    {
+      "id": "order",
+      "html": "東京",
+      "options": {
+        "char_set": "UTF-8, Windows-1252"
+      },
+      "fn": "convert"
+    },
+    {
+      "id": "western",
+      "html": "804120937894",
+      "options": {
+        "char_set": "Windows-1252"
+      },
+      "fn": "hex"
+    },
+    {
+      "id": "fixNewlines",
+      "html": "  \t \n \n\n a \r\nb\r ‌ ",
+      "options": {},
+      "fn": "fixNewlines"
+    },
+    {
+      "id": "processWhitespaceNewlines",
+      "html": "  \t \n \n\n a \r\nb\r ‌ ",
+      "options": {},
+      "fn": "processWhitespaceNewlines"
+    },
+    {
+      "id": "isWhitespace",
+      "html": "  \t \n \n\n a \r\nb\r ‌ ",
+      "options": {},
+      "fn": "isWhitespace"
+    },
+    {
+      "id": "isOfficeDocument",
+      "html": "  \t \n \n\n a \r\nb\r ‌ ",
+      "options": {},
+      "fn": "isOfficeDocument"
+    },
+    {
+      "id": "nbspCodes",
+      "html": "  \t \n \n\n a \r\nb\r ‌ ",
+      "options": {},
+      "fn": "nbspCodes"
+    },
+    {
+      "id": "zwnjCodes",
+      "html": "  \t \n \n\n a \r\nb\r ‌ ",
+      "options": {},
+      "fn": "zwnjCodes"
+    },
+    {
+      "id": "after-root",
+      "html": "<html><body>Hi</body></html><div>Bye</div>Next",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "unclosed-cell",
+      "html": "<table><tr><td>First<td>Last<tr><td>Third<td>Fourth",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "mso-conditional",
+      "html": "<!--[if mso]><p>Hidden</p><![endif]--><p>Visible</p>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "mail-link",
+      "html": "<a href=\"mailto:team\">team</a> <a href=\"http://site\">site</a>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "pre-lines",
+      "html": "<pre> one\n   two \n\n three </pre>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "comments",
+      "html": "<p>A</p><!-- marker -->B<br>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "spacing",
+      "html": "<div>Hi<br> </div><div>Bye</div>",
+      "options": {},
+      "fn": "convert"
+    },
+    {
+      "id": "invalid-markup",
+      "html": "<b>Hello &nbsnbsp; world</b><div class=\">Error</div>",
+      "options": {},
+      "fn": "convert"
+    }
+  ]
+}

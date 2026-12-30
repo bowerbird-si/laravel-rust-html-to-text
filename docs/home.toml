@@ -1,0 +1,31 @@
+tagline = "Turn HTML email into a plain-text alternative for Laravel."
+lead = "Render one view for both parts of a receipt. Keep links, quoted replies and table columns readable."
+install = "cargo add laravel-rust-html-to-text@0.1"
+
+[[feature]]
+title = "One view"
+text = "Set HTML and text together on a Laravel 0.7 message."
+
+[[feature]]
+title = "Links and images"
+text = "Keep the destination or show just the label. Images use their title or alternative text."
+
+[[feature]]
+title = "Quoted replies"
+text = "Nested quotes get a marker for each level."
+
+[[feature]]
+title = "Office mail"
+text = "Recognize Office paragraphs and skip conditional comments."
+
+[[example]]
+title = "Make a receipt"
+text = "Set both parts from one view."
+lang = "rust"
+code = "use laravel::{mail::Message, view::{view, data}};\nuse laravel_rust_html_to_text::with_html;\n\nfn receipt() -> laravel::Result<Message> {\n    let html = view(\"mail.receipt\", data! { total => 42 }).render()?;\n    Ok(with_html(Message::new().subject(\"Receipt\"), html)?)\n}"
+
+[[example]]
+title = "Make a preview"
+text = "Leave out labeled destinations."
+lang = "rust"
+code = "use laravel_rust_html_to_text::{Error, Options};\n\nfn preview(html: &str) -> Result<String, Error> {\n    let mut options = Options::default();\n    options.drop_links = true;\n    options.convert(html)\n}"

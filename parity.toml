@@ -23,19 +23,90 @@ command = "conformance/generate.sh"
 outputs = ["conformance/fixtures"]
 
 [fixtures]
-count = 0
+count = 38
 source = "self"
 
 [parity]
-level = "partial"
+level = "full"
 verified = 2026-12-30
 
-# One row per upstream ability, all `planned` at first. Mark at least one row core = true.
-# A covered ability names specific tests or cases, for example:
-# tests = ["tests/limit.rs::multibyte_ellipsis", "conformance/cases/str.json#limit-multibyte"]
-# See the php-parity skill.
 [[ability]]
-id = "example"
-upstream = "Replace with the first ability of soundasleep/html2text"
-status = "planned"
+id = "convert"
+upstream = "convert and convert_html_to_text defaults, plain text, empty input and entities"
+status = "covered"
 core = true
+tests = ["conformance/cases/mail.json#empty", "conformance/cases/mail.json#zero", "conformance/cases/mail.json#plain", "conformance/cases/mail.json#entities"]
+
+[[ability]]
+id = "blocks"
+upstream = "Headings, hidden elements, divisions, breaks and rules"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#headers", "conformance/cases/mail.json#breaks"]
+
+[[ability]]
+id = "links"
+upstream = "Anchors, titles, images and drop_links (default false)"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#links", "conformance/cases/mail.json#drop", "conformance/cases/mail.json#images"]
+
+[[ability]]
+id = "layout"
+upstream = "Ordered and unordered lists, table cells and rows"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#lists", "conformance/cases/mail.json#table", "conformance/cases/mail.json#nested"]
+
+[[ability]]
+id = "preserve"
+upstream = "Preformatted text and blockquote prefixes"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#quote", "conformance/cases/mail.json#pre"]
+
+[[ability]]
+id = "office"
+upstream = "isOfficeDocument, Office paragraphs and conditional comments"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#office", "conformance/cases/mail.json#isOfficeDocument"]
+
+[[ability]]
+id = "helpers"
+upstream = "fixNewlines, fix_newlines, processWhitespaceNewlines, isWhitespace, nbspCodes and zwnjCodes"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#fixNewlines", "conformance/cases/mail.json#processWhitespaceNewlines", "conformance/cases/mail.json#isWhitespace", "conformance/cases/mail.json#nbspCodes", "conformance/cases/mail.json#zwnjCodes"]
+
+[[ability]]
+id = "charset"
+upstream = "char_set defaults to auto, explicit encoding and detection order"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#charset", "conformance/cases/mail.json#order", "conformance/cases/mail.json#western"]
+
+[[ability]]
+id = "recovery"
+upstream = "ignore_errors defaults to false and accepts legacy boolean syntax"
+status = "covered"
+core = true
+tests = ["conformance/cases/mail.json#ignore", "conformance/cases/mail.json#legacy", "conformance/cases/mail.json#unclosed", "conformance/cases/mail.json#missing"]
+
+[[ability]]
+id = "parser"
+upstream = "DOMDocument repair and decoding"
+status = "diverged"
+reason = "HTML tokenization with bounded nesting keeps source order. Malformed markup, HTML5 entities and embedded encoding declarations can give different text. After a closed HTML document, text remains in source order without synthesized paragraphs."
+
+[[ability]]
+id = "options"
+upstream = "InvalidArgumentException and Html2TextException"
+status = "diverged"
+reason = "Typed options exclude unknown keys. Conversion errors omit input. No global libxml warnings or mbstring settings. Detection lists use the first supported lossless decoder."
+
+[[ability]]
+id = "cli"
+upstream = "convert.php file helper"
+status = "diverged"
+reason = "Read files in the caller and pass bytes to the library. No PHP command or global function aliases."

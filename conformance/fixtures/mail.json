@@ -1,0 +1,294 @@
+{
+    "generated_by": {
+        "generator": "conformance/php/generate.php",
+        "php": "8.4.27",
+        "packages": {
+            "soundasleep/html2text": "2.1.0"
+        }
+    },
+    "group": "mail",
+    "cases": [
+        {
+            "id": "empty",
+            "html": "",
+            "options": [],
+            "fn": "convert",
+            "out": ""
+        },
+        {
+            "id": "zero",
+            "html": "0",
+            "options": [],
+            "fn": "convert",
+            "out": ""
+        },
+        {
+            "id": "plain",
+            "html": " Hi  there\n now <br> and later ",
+            "options": [],
+            "fn": "convert",
+            "out": "Hi there now\nand later"
+        },
+        {
+            "id": "entities",
+            "html": "<p>月 &amp; café &nbsp; x&#160;&#x200c;😀</p>",
+            "options": [],
+            "fn": "convert",
+            "out": "月 & café x 😀"
+        },
+        {
+            "id": "headers",
+            "html": "<head><title>hidden</title></head><body><style>x</style><script>hidden</script><h1>A</h1><h6>B</h6><hr>Done</body>",
+            "options": [],
+            "fn": "convert",
+            "out": "A\n\nB\n\n---------------------------------------------------------------\nDone"
+        },
+        {
+            "id": "breaks",
+            "html": "<div>one<br>two<br> </div> three<div> <b>four</b><br></div>five",
+            "options": [],
+            "fn": "convert",
+            "out": "one\ntwo\nthree\nfour\n\nfive"
+        },
+        {
+            "id": "links",
+            "html": "<a href=\"https://example.org\">Open</a> <a href=\"https://example.org\">example.org</a> <a name=\"top\">Top</a> <a href=\"x\"></a>",
+            "options": [],
+            "fn": "convert",
+            "out": "[Open](https://example.org) example.org [Top] x"
+        },
+        {
+            "id": "drop",
+            "html": "<a href=\"https://example.org\">Open</a> <a href=\"https://example.org\">example.org</a> <a name=\"top\">Top</a> <a href=\"x\"></a>",
+            "options": {
+                "drop_links": true
+            },
+            "fn": "convert",
+            "out": "Open example.org Top x"
+        },
+        {
+            "id": "images",
+            "html": "<img alt=\"a\"><img title=\"t\" alt=\"b\"><img><a href=\"/x\" title=\"open\"><img alt=\"x\"></a>",
+            "options": [],
+            "fn": "convert",
+            "out": "[a][t][open](/x)"
+        },
+        {
+            "id": "lists",
+            "html": "<ol><li>one<ul><li>X</li><li>Y</li></ul></li><li>two</li></ol>End",
+            "options": [],
+            "fn": "convert",
+            "out": "- one\n\n- X\n- Y\n\n- two\nEnd"
+        },
+        {
+            "id": "table",
+            "html": "<table><tr><th>A</th><th>B</th></tr><tr><td>12</td><td>34</td></tr></table>",
+            "options": [],
+            "fn": "convert",
+            "out": "A\tB\n12\t34"
+        },
+        {
+            "id": "quote",
+            "html": "Start<blockquote>A<br>B<blockquote>C</blockquote>End</blockquote>Done",
+            "options": [],
+            "fn": "convert",
+            "out": "Start\n\n> A\n> B\n>\n>> C\n>\n> End\n\nDone"
+        },
+        {
+            "id": "pre",
+            "html": "source<pre> one  two  \r\n  three\t b \r  four </pre>end",
+            "options": [],
+            "fn": "convert",
+            "out": "source\n\none  two\n  three\tb\n  four\n\nend"
+        },
+        {
+            "id": "office",
+            "html": "<html xmlns:o=\"urn:schemas-microsoft-com:office:office\"><body><!--[if mso]>hidden<![endif]--><p class=\"MsoNormal\">Hi<o:p></o:p></p><p class=\"MsoNormal\">Bye</p></body></html>",
+            "options": [],
+            "fn": "convert",
+            "out": "Hi\nBye"
+        },
+        {
+            "id": "unclosed",
+            "html": "<p>Hello <b>there<p>Receipt<br>See <a href='/order'>order",
+            "options": [],
+            "fn": "convert",
+            "out": "Hello there\n\nReceipt\nSee [order](/order)"
+        },
+        {
+            "id": "nested",
+            "html": "<table><tr><td>Order<td><table><tr><td>Tea<td>2</table><tr><td>Total<td>2</table>",
+            "options": [],
+            "fn": "convert",
+            "out": "Order\nTea\t2\nTotal\t2"
+        },
+        {
+            "id": "missing",
+            "html": "<title>Order</title><h2>Paid</h2><p>Thank you",
+            "options": [],
+            "fn": "convert",
+            "out": "Paid\n\nThank you"
+        },
+        {
+            "id": "repair",
+            "html": "<table><tr><td>Tea</td></tr>After</table>",
+            "options": [],
+            "fn": "convert",
+            "out": "TeaAfter"
+        },
+        {
+            "id": "wrong",
+            "html": "<meta charset=\"windows-1252\"><p>Café</p>",
+            "options": [],
+            "fn": "convert",
+            "out": "CafÃ©"
+        },
+        {
+            "id": "ignore",
+            "html": "<article>A</article>",
+            "options": {
+                "ignore_errors": true
+            },
+            "fn": "convert",
+            "out": "A"
+        },
+        {
+            "id": "legacy",
+            "html": "<article>B</article>",
+            "options": true,
+            "fn": "convert",
+            "out": "B"
+        },
+        {
+            "id": "charset",
+            "html": "café",
+            "options": {
+                "char_set": "UTF-8"
+            },
+            "fn": "convert",
+            "out": "café"
+        },
+        {
+            "id": "order",
+            "html": "東京",
+            "options": {
+                "char_set": "UTF-8, Windows-1252"
+            },
+            "fn": "convert",
+            "out": "東京"
+        },
+        {
+            "id": "western",
+            "html": "804120937894",
+            "options": {
+                "char_set": "Windows-1252"
+            },
+            "fn": "hex",
+            "out": "A x"
+        },
+        {
+            "id": "fixNewlines",
+            "html": "  \t \n \n\n a \r\nb\r ‌ ",
+            "options": [],
+            "fn": "fixNewlines",
+            "out": "  \t \n \n\n a \nb\n ‌ "
+        },
+        {
+            "id": "processWhitespaceNewlines",
+            "html": "  \t \n \n\n a \r\nb\r ‌ ",
+            "options": [],
+            "fn": "processWhitespaceNewlines",
+            "out": "a \nb"
+        },
+        {
+            "id": "isWhitespace",
+            "html": "  \t \n \n\n a \r\nb\r ‌ ",
+            "options": [],
+            "fn": "isWhitespace",
+            "out": false
+        },
+        {
+            "id": "isOfficeDocument",
+            "html": "  \t \n \n\n a \r\nb\r ‌ ",
+            "options": [],
+            "fn": "isOfficeDocument",
+            "out": false
+        },
+        {
+            "id": "nbspCodes",
+            "html": "  \t \n \n\n a \r\nb\r ‌ ",
+            "options": [],
+            "fn": "nbspCodes",
+            "out": [
+                " ",
+                "\\u00a0"
+            ]
+        },
+        {
+            "id": "zwnjCodes",
+            "html": "  \t \n \n\n a \r\nb\r ‌ ",
+            "options": [],
+            "fn": "zwnjCodes",
+            "out": [
+                "‌",
+                "\\u200c"
+            ]
+        },
+        {
+            "id": "after-root",
+            "html": "<html><body>Hi</body></html><div>Bye</div>Next",
+            "options": [],
+            "fn": "convert",
+            "out": "HiBye\n\nNext"
+        },
+        {
+            "id": "unclosed-cell",
+            "html": "<table><tr><td>First<td>Last<tr><td>Third<td>Fourth",
+            "options": [],
+            "fn": "convert",
+            "out": "First\tLast\nThird\tFourth"
+        },
+        {
+            "id": "mso-conditional",
+            "html": "<!--[if mso]><p>Hidden</p><![endif]--><p>Visible</p>",
+            "options": [],
+            "fn": "convert",
+            "out": "Visible"
+        },
+        {
+            "id": "mail-link",
+            "html": "<a href=\"mailto:team\">team</a> <a href=\"http://site\">site</a>",
+            "options": [],
+            "fn": "convert",
+            "out": "team site"
+        },
+        {
+            "id": "pre-lines",
+            "html": "<pre> one\n   two \n\n three </pre>",
+            "options": [],
+            "fn": "convert",
+            "out": "one\n   two\n\n three"
+        },
+        {
+            "id": "comments",
+            "html": "<p>A</p><!-- marker -->B<br>",
+            "options": [],
+            "fn": "convert",
+            "out": "A\n\nB"
+        },
+        {
+            "id": "spacing",
+            "html": "<div>Hi<br> </div><div>Bye</div>",
+            "options": [],
+            "fn": "convert",
+            "out": "Hi\nBye"
+        },
+        {
+            "id": "invalid-markup",
+            "html": "<b>Hello &nbsnbsp; world</b><div class=\">Error</div>",
+            "options": [],
+            "fn": "convert",
+            "out": "Hello &nbsnbsp; world"
+        }
+    ]
+}
