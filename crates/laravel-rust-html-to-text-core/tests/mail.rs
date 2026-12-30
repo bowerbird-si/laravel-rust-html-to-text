@@ -43,7 +43,7 @@ fn mail() -> Result<(), Box<dyn std::error::Error>> {
 #[test]
 fn limits() {
     assert_eq!(convert(&"x".repeat(2097153)), Err(Error::Input));
-    assert_eq!(convert(&"<b>".repeat(65)), Err(Error::Depth));
+    assert_eq!(convert(&"<b>".repeat(257)), Err(Error::Depth));
     assert_eq!(convert(&"<hr>".repeat(70000)), Err(Error::Output));
     let mut o = Options::default();
     o.char_set = "invalid".into();
@@ -51,4 +51,14 @@ fn limits() {
     for n in [1024, 2048, 4096] {
         assert_eq!(convert(&"<i>x</i>".repeat(n)), Ok("x".repeat(n)))
     }
+}
+/// A reply thread nests three elements for each earlier message.
+#[test]
+fn long_reply_thread() -> Result<(), Error> {
+    let n = 80;
+    let html = "<div>Reply<div><blockquote>".repeat(n) + "First" + &"</blockquote></div></div>".repeat(n);
+    let text = convert(&html)?;
+    assert_eq!(text.matches("Reply").count(), n);
+    assert!(text.ends_with(&(">".repeat(n) + " First")));
+    Ok(())
 }

@@ -16,7 +16,7 @@ const TRIM: &[char] = &[' ', '\t', '\n', '\r', '\0', '\x0b'];
 pub enum Error {
     /// More than two MiB of input.
     Input,
-    /// More than 64 open elements.
+    /// More than 256 open elements.
     Depth,
     /// Rendered text or intermediate work exceeded the limit.
     Output,
@@ -27,7 +27,7 @@ impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.write_str(match self {
             Self::Input => "reduce HTML to 2 MiB or less",
-            Self::Depth => "reduce nesting to 64 elements or fewer",
+            Self::Depth => "reduce nesting to 256 elements or fewer",
             Self::Output => "reduce text or nested quotes",
             Self::Charset => "select a matching character set",
         })
@@ -118,7 +118,7 @@ impl Options {
                 Token::StartTag(t) => {
                     let name = string(&t.name);
                     doc.imply(&name)?;
-                    if doc.stack.len() > 64 {
+                    if doc.stack.len() > 256 {
                         return Err(Error::Depth);
                     }
                     let attr = |key: &str| {

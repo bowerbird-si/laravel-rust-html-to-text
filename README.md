@@ -65,7 +65,7 @@ Pass a rendered view to `with_html(Message::new(), html)?`. For a framework-free
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-2 tests · 38 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
+3 tests · 38 PHP fixtures · 2 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
